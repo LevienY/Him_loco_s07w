@@ -33,8 +33,13 @@ from .base.legged_robot import LeggedRobot
 from legged_gym.envs.go2w.go2w_config import GO2WRoughCfg,GO2WRoughCfgPPO
 from .go2w.go2w_robot import Go2w
 
+from legged_gym.envs.s07w.s07w_config import S07WRoughCfg,S07WRoughCfgPPO
+from .s07w.s07w_robot import S07w
+
 import os
 
 from legged_gym.utils.task_registry import task_registry
 
 task_registry.register( "go2w",Go2w,GO2WRoughCfg(),GO2WRoughCfgPPO())
+
+task_registry.register( "s07w",S07w,S07WRoughCfg(),S07WRoughCfgPPO())

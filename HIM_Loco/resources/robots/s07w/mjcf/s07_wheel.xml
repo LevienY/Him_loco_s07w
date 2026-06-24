@@ -1,0 +1,232 @@
+<mujoco model="s07_wheel">
+  <compiler angle="radian" meshdir="..\meshes"/>
+
+  <default>
+    <joint damping="0.001" armature="0.01" frictionloss="0.1"/>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="fl_hipx" file="fl_hipx.STL"/>
+    <mesh name="fl_hipy" file="fl_hipy.STL"/>
+    <mesh name="fl_knee" file="fl_knee.STL"/>
+    <mesh name="fr_hipx" file="fr_hipx.STL"/>
+    <mesh name="fr_hipy" file="fr_hipy.STL"/>
+    <mesh name="fr_knee" file="fr_knee.STL"/>
+    <mesh name="hl_hipx" file="hl_hipx.STL"/>
+    <mesh name="hl_hipy" file="hl_hipy.STL"/>
+    <mesh name="hl_knee" file="hl_knee.STL"/>
+    <mesh name="hr_hipx" file="hr_hipx.STL"/>
+    <mesh name="hr_hipy" file="hr_hipy.STL"/>
+    <mesh name="hr_knee" file="hr_knee.STL"/>
+      <mesh name="fl_wheel" file="fl_wheel.STL"/>
+    <mesh name="fr_wheel" file="fr_wheel.STL"/>
+    <mesh name="hl_wheel" file="hl_wheel.STL"/>
+    <mesh name="hr_wheel" file="hr_wheel.STL"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0 0 0.42">
+      <!-- ====== 添加 IMU site ====== -->
+      <site name="imu" pos="0 0 0" size="0.01"/>
+      <geom type="mesh" mesh="base_link" class="visual"/>
+      <inertial pos="-0.00076096 0.00659094 -0.00644421" quat="0.0192219 0.707312 0.0197651 0.706363" mass="21.739" diaginertia="0.842936 0.794436 0.137533"/>
+      <joint name="root" type="free" limited="false" actuatorfrclimited="false"/>
+      <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="base_link"/>
+      <body name="fl_hipx" pos="0.23 0.07 0">
+          <geom type="mesh" mesh="fl_hipx" class="visual"/>
+        <inertial pos="0.0756991 0.0051035 -7.575e-05" quat="0.51066 0.509593 0.4907 0.488625" mass="1.7039" diaginertia="0.00398964 0.00276949 0.00209326"/>
+        <joint name="fl_hipx_joint" pos="0 0 0" axis="-1 0 0" range="-0.64575 0.64575" actuatorfrcrange="-120 120"/>
+        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="fl_hipx"/>
+        <body name="fl_hipy" pos="0.081 0.033 0">
+            <geom type="mesh" mesh="fl_hipy" class="visual"/>
+          <inertial pos="-0.00428612 0.0582234 -0.0438246" quat="0.740905 0.0888194 -0.0215032 0.665364" mass="2.9511" diaginertia="0.0285116 0.0277044 0.00462726"/>
+          <joint name="fl_hipy_joint" pos="0 0 0" axis="0 -1 0" range="-2.7104 1.281" actuatorfrcrange="-120 120"/>
+          <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="fl_hipy"/>
+          <body name="fl_knee" pos="0 0.087 -0.28">
+              <geom type="mesh" mesh="fl_knee" class="visual"/>
+            <inertial pos="-0.049964 -0.0029362 -0.14722" quat="0.676068 -0.0350566 -0.0174892 0.735797" mass="0.68016" diaginertia="0.00795453 0.00768179 0.000405635"/>
+            <joint name="fl_knee_joint" pos="0 0 0" axis="0 -1 0" range="0.34889 2.7039" actuatorfrcrange="-120 120"/>
+            <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="fl_knee"/>
+            <body name="fl_wheel" pos="0 0.0417 -0.28">
+                <geom type="mesh" mesh="fl_wheel" class="visual"/>
+              <inertial pos="0 0.00642547 0" quat="0.707107 0 0 0.707107" mass="0.78735" diaginertia="0.00463874 0.00251486 0.00251485"/>
+              <joint name="fl_wheel_joint" pos="0 0 0" axis="0 -1 0" range="-9999 9999" actuatorfrcrange="-28.68 28.68"/>
+              <geom size="0.096 0.023" pos="0 0.0073 0" quat="0.707105 0.707108 0 0" type="cylinder" rgba="0.86667 0.86667 0.8902 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="fr_hipx" pos="0.23 -0.07 0">
+          <geom type="mesh" mesh="fr_hipx" class="visual"/>
+        <inertial pos="0.0756991 -0.0051035 7.575e-05" quat="0.4907 0.488625 0.51066 0.509593" mass="1.7039" diaginertia="0.00398964 0.00276949 0.00209326"/>
+        <joint name="fr_hipx_joint" pos="0 0 0" axis="-1 0 0" range="-0.64575 0.64575" actuatorfrcrange="-120 120"/>
+        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="fr_hipx"/>
+        <body name="fr_hipy" pos="0.081 -0.033 0">
+            <geom type="mesh" mesh="fr_hipy" class="visual"/>
+          <inertial pos="-0.00422628 -0.0582248 -0.0438852" quat="0.662179 -0.0209078 0.088985 0.743749" mass="2.9512" diaginertia="0.028497 0.0276884 0.00462979"/>
+          <joint name="fr_hipy_joint" pos="0 0 0" axis="0 1 0" range="-1.281 2.7104" actuatorfrcrange="-120 120"/>
+          <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="fr_hipy"/>
+          <body name="fr_knee" pos="0 -0.087 -0.28">
+              <geom type="mesh" mesh="fr_knee" class="visual"/>
+            <inertial pos="0.11582 0.0029182 -0.16053" quat="0.735888 -0.0174724 -0.0350866 0.675967" mass="0.6792" diaginertia="0.00795336 0.0076805 0.000405406"/>
+            <joint name="fr_knee_joint" pos="0 0 0" axis="0 1 0" range="-2.7039 -0.34889" actuatorfrcrange="-120 120"/>
+            <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="fr_knee"/>
+            <body name="fr_wheel" pos="0 -0.0417 -0.28">
+                <geom type="mesh" mesh="fr_wheel" class="visual"/>
+              <inertial pos="0 -0.00642547 0" quat="0.5 0.5 0.5 0.5" mass="0.78735" diaginertia="0.00463874 0.00251486 0.00251485"/>
+              <joint name="fr_wheel_joint" pos="0 0 0" axis="0 1 0" range="-9999 9999" actuatorfrcrange="-28.68 28.68"/>
+              <geom size="0.096 0.023" pos="0 -0.0073 0" quat="0.707105 0.707108 0 0" type="cylinder" rgba="0.86667 0.86667 0.8902 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hl_hipx" pos="-0.23 0.07 0">
+          <geom type="mesh" mesh="hl_hipx" class="visual"/>
+        <inertial pos="-0.0756991 0.0051035 7.575e-05" quat="0.488625 0.4907 0.509593 0.51066" mass="1.7039" diaginertia="0.00398964 0.00276949 0.00209326"/>
+        <joint name="hl_hipx_joint" pos="0 0 0" axis="1 0 0" range="-0.64575 0.64575" actuatorfrcrange="-120 120"/>
+        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="hl_hipx"/>
+        <body name="hl_hipy" pos="-0.081 0.033 0">
+            <geom type="mesh" mesh="hl_hipy" class="visual"/>
+          <inertial pos="-0.00468625 0.0582234 -0.044225" quat="0.726506 0.0870191 -0.0238018 0.681213" mass="2.9511" diaginertia="0.0283775 0.0275968 0.00463968"/>
+          <joint name="hl_hipy_joint" pos="0 0 0" axis="0 -1 0" range="-2.7104 1.281" actuatorfrcrange="-120 120"/>
+          <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="hl_hipy"/>
+          <body name="hl_knee" pos="0 0.087 -0.28">
+              <geom type="mesh" mesh="hl_knee" class="visual"/>
+            <inertial pos="0.0116076 -0.00293618 -0.140362" quat="0.676072 -0.0350567 -0.0174896 0.735793" mass="0.68016" diaginertia="0.00795451 0.00768174 0.000405635"/>
+            <joint name="hl_knee_joint" pos="0 0 0" axis="0 -1 0" range="0.34889 2.7039" actuatorfrcrange="-120 120"/>
+            <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="hl_knee"/>
+            <body name="hl_wheel" pos="0 0.0417 -0.28">
+                <geom type="mesh" mesh="hl_wheel" class="visual"/>
+              <inertial pos="0 0.00642547 0" quat="0.5 0.5 0.5 0.5" mass="0.78735" diaginertia="0.00463874 0.00251486 0.00251485"/>
+              <joint name="hl_wheel_joint" pos="0 0 0" axis="0 -1 0" range="-9999 9999" actuatorfrcrange="-28.68 28.68"/>
+              <geom size="0.096 0.023" pos="0 0.0073 0" quat="0.707105 0.707108 0 0" type="cylinder" rgba="0.86667 0.86667 0.8902 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="hr_hipx" pos="-0.23 -0.07 0">
+          <geom type="mesh" mesh="hr_hipx" class="visual"/>
+        <inertial pos="-0.0756991 -0.0051035 -7.575e-05" quat="0.509593 0.51066 0.488625 0.4907" mass="1.7039" diaginertia="0.00398964 0.00276949 0.00209326"/>
+        <joint name="hr_hipx_joint" pos="0 0 0" axis="1 0 0" range="-0.64575 0.64575" actuatorfrcrange="-120 120"/>
+        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="hr_hipx"/>
+        <body name="hr_hipy" pos="-0.081 -0.033 0">
+            <geom type="mesh" mesh="hr_hipy" class="visual"/>
+          <inertial pos="-0.00474862 -0.0582248 -0.0441633" quat="0.684288 -0.024389 0.0868348 0.723612" mass="2.9512" diaginertia="0.028393 0.027612 0.00463806"/>
+          <joint name="hr_hipy_joint" pos="0 0 0" axis="0 1 0" range="-1.281 2.7104" actuatorfrcrange="-120 120"/>
+          <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="hr_hipy"/>
+          <body name="hr_knee" pos="0 -0.087 -0.28">
+              <geom type="mesh" mesh="hr_knee" class="visual"/>
+            <inertial pos="0.00393777 0.0029182 -0.140514" quat="0.735879 -0.0174731 -0.0350866 0.675978" mass="0.6792" diaginertia="0.0079534 0.00768045 0.000405406"/>
+            <joint name="hr_knee_joint" pos="0 0 0" axis="0 1 0" range="-2.7039 -0.34889" actuatorfrcrange="-120 120"/>
+            <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="hr_knee"/>
+            <body name="hr_wheel" pos="0 -0.0417 -0.28">
+                <geom type="mesh" mesh="hr_wheel" class="visual"/>
+              <inertial pos="0 -0.00642547 0" quat="0.5 0.5 0.5 0.5" mass="0.78735" diaginertia="0.00463874 0.00251486 0.00251485"/>
+              <joint name="hr_wheel_joint" pos="0 0 0" axis="0 1 0" range="-9999 9999" actuatorfrcrange="-28.68 28.68"/>
+              <geom size="0.096 0.023" pos="0 -0.0073 0" quat="0.707105 0.707108 0 0" type="cylinder" rgba="0.86667 0.86667 0.8902 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="fl_hipx"  joint="fl_hipx_joint"/>
+    <motor name="fl_hipy"  joint="fl_hipy_joint"/>
+    <motor name="fl_knee"  joint="fl_knee_joint"/>
+    <motor name="fl_wheel" joint="fl_wheel_joint"/>
+    <motor name="fr_hipx"  joint="fr_hipx_joint"/>
+    <motor name="fr_hipy"  joint="fr_hipy_joint"/>
+    <motor name="fr_knee"  joint="fr_knee_joint"/>
+    <motor name="fr_wheel" joint="fr_wheel_joint"/>
+    <motor name="hl_hipx"  joint="hl_hipx_joint"/>
+    <motor name="hl_hipy"  joint="hl_hipy_joint"/>
+    <motor name="hl_knee"  joint="hl_knee_joint"/>
+    <motor name="hl_wheel" joint="hl_wheel_joint"/>
+    <motor name="hr_hipx"  joint="hr_hipx_joint"/>
+    <motor name="hr_hipy"  joint="hr_hipy_joint"/>
+    <motor name="hr_knee"  joint="hr_knee_joint"/>
+    <motor name="hr_wheel" joint="hr_wheel_joint"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="fl_hipx_joint_pos"   joint="fl_hipx_joint" />
+    <jointpos name="fl_hipy_joint_pos" joint="fl_hipy_joint" />
+    <jointpos name="fl_knee_joint_pos"  joint="fl_knee_joint" />
+    <jointpos name="fl_wheel_joint_pos" joint="fl_wheel_joint" />
+
+    <jointpos name="fr_hipx_joint_pos"   joint="fr_hipx_joint" />
+    <jointpos name="fr_hipy_joint_pos" joint="fr_hipy_joint" />
+    <jointpos name="fr_knee_joint_pos"  joint="fr_knee_joint" />
+    <jointpos name="fr_wheel_joint_pos" joint="fr_wheel_joint" />
+
+    <jointpos name="hl_hipx_joint_pos"   joint="hl_hipx_joint" />
+    <jointpos name="hl_hipy_joint_pos" joint="hl_hipy_joint" />
+    <jointpos name="hl_knee_joint_pos"  joint="hl_knee_joint" />
+    <jointpos name="hl_wheel_joint_pos" joint="hl_wheel_joint" />
+
+    <jointpos name="hr_hipx_joint_pos"   joint="hr_hipx_joint" />
+    <jointpos name="hr_hipy_joint_pos" joint="hr_hipy_joint" />
+    <jointpos name="hr_knee_joint_pos"  joint="hr_knee_joint" />
+    <jointpos name="hr_wheel_joint_pos" joint="hr_wheel_joint" />
+
+    <!-- Front Left (FL) -->
+    <jointvel name="fl_hipx_joint_vel"   joint="fl_hipx_joint" />
+    <jointvel name="fl_hipy_joint_vel" joint="fl_hipy_joint" />
+    <jointvel name="fl_knee_joint_vel"  joint="fl_knee_joint" />
+    <jointvel name="fl_wheel_joint_vel" joint="fl_wheel_joint" noise="0.0" />
+
+    <!-- Front Right (FR) -->
+    <jointvel name="fr_hipx_joint_vel"   joint="fr_hipx_joint" />
+    <jointvel name="fr_hipy_joint_vel" joint="fr_hipy_joint" />
+    <jointvel name="fr_knee_joint_vel"  joint="fr_knee_joint" />
+    <jointvel name="fr_wheel_joint_vel" joint="fr_wheel_joint" noise="0.0" />
+
+    <!-- Rear Left (RL) -->
+    <jointvel name="hl_hipx_joint_vel"   joint="hl_hipx_joint" />
+    <jointvel name="hl_hipy_joint_vel" joint="hl_hipy_joint" />
+    <jointvel name="hl_knee_joint_vel"  joint="hl_knee_joint" />
+    <jointvel name="hl_wheel_joint_vel" joint="hl_wheel_joint" noise="0.0" />
+
+    <!-- Rear Right (RR) -->
+    <jointvel name="hr_hipx_joint_vel"   joint="hr_hipx_joint" />
+    <jointvel name="hr_hipy_joint_vel" joint="hr_hipy_joint" />
+    <jointvel name="hr_knee_joint_vel"  joint="hr_knee_joint" />
+    <jointvel name="hr_wheel_joint_vel" joint="hr_wheel_joint" noise="0.0" />
+
+
+    <!-- <jointactuatorfrc name="FL_hip_torque" joint="FL_hip_joint" noise="0.01" />
+    <jointactuatorfrc name="RL_hip_torque" joint="RL_hip_joint" noise="0.01" />
+    <jointactuatorfrc name="FR_hip_torque" joint="FR_hip_joint" noise="0.01" />
+    <jointactuatorfrc name="RR_hip_torque" joint="RR_hip_joint" noise="0.01" />
+
+    <jointactuatorfrc name="FL_thigh_torque" joint="FL_thigh_joint" noise="0.01" />
+    <jointactuatorfrc name="RL_thigh_torque" joint="RL_thigh_joint" noise="0.01" />
+    <jointactuatorfrc name="FR_thigh_torque" joint="FR_thigh_joint" noise="0.01" />
+    <jointactuatorfrc name="RR_thigh_torque" joint="RR_thigh_joint" noise="0.01" />
+
+    <jointactuatorfrc name="FL_calf_torque" joint="FL_calf_joint" noise="0.01" />
+    <jointactuatorfrc name="RL_calf_torque" joint="RL_calf_joint" noise="0.01" />
+    <jointactuatorfrc name="FR_calf_torque" joint="FR_calf_joint" noise="0.01" />
+    <jointactuatorfrc name="RR_calf_torque" joint="RR_calf_joint" noise="0.01" />
+
+    <jointactuatorfrc name="FL_wheel_torque" joint="FL_wheel_joint" />
+    <jointactuatorfrc name="FR_wheel_torque" joint="FR_wheel_joint" />
+    <jointactuatorfrc name="RL_wheel_torque" joint="RL_wheel_joint" />
+    <jointactuatorfrc name="RR_wheel_torque" joint="RR_wheel_joint" /> -->
+
+    <framequat name="imu_quat" objtype="site" objname="imu" noise="0.0" />
+    <gyro name="imu_gyro" site="imu" noise="0.0" />
+    <accelerometer name="imu_acc" site="imu" />
+
+    <framepos name="frame_pos" objtype="site" objname="imu" />
+    <framelinvel name="frame_vel" objtype="site" objname="imu" />
+    
+  </sensor> 
+
+</mujoco>

@@ -113,7 +113,7 @@ def main():
         except AttributeError:
             pass
 
-    listener = keyboard.Listener(on_press=on_press)
+    listener = keyboard.Listener(on_press=on_press,suppress=True)
     listener.start()
 
     # running

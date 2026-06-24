@@ -37,8 +37,10 @@ from legged_gym.envs import *
 from legged_gym.utils import get_args, task_registry
 import torch
 
-def train(args, headless=True):
-    args.headless = headless
+def train(args, headless=None):
+    # if an explicit headless argument is provided, override args.headless
+    if headless is not None:
+        args.headless = headless
     args.resume = False
     env, env_cfg = task_registry.make_env(name=args.task, args=args)
     ppo_runner, train_cfg = task_registry.make_alg_runner(env=env, name=args.task, args=args)
@@ -46,4 +48,5 @@ def train(args, headless=True):
 
 if __name__ == '__main__':
     args = get_args()
-    train(args, headless=True)
+    # respect CLI flag --headless by default
+    train(args, headless=args.headless)

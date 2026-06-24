@@ -1,7 +1,6 @@
 paths:
-  scene_xml: "/home/track/桌面/HIMLoco_Go2W/resources/robots/go2w/mjcf/scene.xml"
-  policy_path: "/home/track/桌面/HIMLoco_Go2W/logs/GO2W/exported/policies/policy_best.pt"
-
+  scene_xml: "/root/HIMLoco-for-Go2W/resources/robots/go2w/mjcf/scene.xml"
+  policy_path: "/root/HIMLoco-for-Go2W/logs/GO2W/exported/policies/policy_best.pt"
 joint_names:
   - FL_hip_joint
   - FL_thigh_joint
