@@ -1,0 +1,86 @@
+paths:
+  scene_xml: "D:\\HIM_Loco\\resources\\robots\\s07w\\mjcf\\scene.xml"
+  policy_path: "D:\\HIM_Loco\\logs\\S07W\\model_1600.pt"
+joint_names:
+
+
+  - fl_hipx_joint
+  - fl_hipy_joint
+  - fl_knee_joint
+  - fl_wheel_joint
+
+  - fr_hipx_joint
+  - fr_hipy_joint
+  - fr_knee_joint
+  - fr_wheel_joint
+
+  - hl_hipx_joint
+  - hl_hipy_joint
+  - hl_knee_joint
+  - hl_wheel_joint
+
+  - hr_hipx_joint
+  - hr_hipy_joint
+  - hr_knee_joint
+  - hr_wheel_joint
+
+wheel_ids: [3, 7, 11, 15]
+
+# default_dof_pos: [0.00, 0.8, -1.5, 0.00] 
+default_dof_pos: [
+    # fl (左前)
+    0.0,  -0.8,  1.5,  0.0,
+    # fr (右前)
+    0.0,   0.8, -1.5,  0.0,
+    # hl (左后)
+    0.0,  -0.8,  1.5,  0.0,
+    # hr (右后)
+    0.0,   0.8, -1.5,  0.0,
+]
+
+
+# crouch_dof_pos:  [0.00, 0.4, -0.8, 0.00]  #蹲伏姿态  
+crouch_dof_pos: [
+    # fl (左前)
+    0.0,  -0.8,  0.4,  0.0,
+    # fr (右前)
+    0.0,   0.4, -0.8,  0.0,
+    # hl (左后)
+    0.0,  -0.8,  0.4,  0.0,
+    # hr (右后)
+    0.0,   0.4, -0.8,  0.0,
+]
+p_gains: [
+    # fl (左前)
+    120.0, 120.0, 120.0, 0.0,
+    # fr (右前)
+    120.0, 120.0, 120.0, 0.0,
+    # hl (左后)
+    120.0, 170.0, 170.0, 0.0,
+    # hr (右后)
+    120.0, 170.0, 170.0, 0.0
+  ]
+d_gains: [
+    # fl (左前)
+    3.0, 3.0, 3.0, 1.0,
+    # fr (右前)
+    3.0, 3.0, 3.0, 1.0,
+    # hl (左后)
+    3.0, 3.0, 3.0, 1.0,
+    # hr (右后)
+    3.0, 3.0, 3.0, 1.0
+  ]
+
+
+actions_scale: 0.25
+vel_scale: 30.0
+yaw_kp: 2.5
+
+scale_factors:
+  scale_lin_vel: 2.0
+  scale_ang_vel: 0.25
+  scale_dof_pos: 1.0
+  scale_dof_vel: 0.05
+
+sim_steps_per_loop: 4
+timestep: 0.002
